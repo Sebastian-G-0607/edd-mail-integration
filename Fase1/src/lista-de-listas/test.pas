@@ -7,8 +7,10 @@ uses
     Classes, SysUtils, ListaDeListas;
 
 var
-    
+    list: PListaDeListas;
 
 begin
-    
+    //probar los métodos aquí:
+    New(list);
+    list^ := TListaDeListas.Create;
 end.
