@@ -1,0 +1,7 @@
+#every lib/ directory in the project
+lib/
+
+#every backup/ directory
+backup/
+
+*.res
