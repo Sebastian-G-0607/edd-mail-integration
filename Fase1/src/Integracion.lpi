@@ -37,6 +37,7 @@
         <Filename Value="GUI/comunidadesmenu.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="comunidadesForm"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="comunidadesMenu"/>
       </Unit>
@@ -58,6 +59,9 @@
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+      </Debugging>
       <Options>
         <Win32>
           <GraphicApplication Value="True"/>

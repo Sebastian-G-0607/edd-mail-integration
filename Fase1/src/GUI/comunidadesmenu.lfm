@@ -6,12 +6,11 @@ object comunidadesForm: TcomunidadesForm
   Caption = 'Comunidades'
   ClientHeight = 570
   ClientWidth = 1100
-  LCLVersion = '3.8.0.0'
   object Label1: TLabel
     Left = 408
-    Height = 59
+    Height = 51
     Top = 32
-    Width = 279
+    Width = 292
     Caption = 'Comunidades'
     Font.Height = -43
     Font.Name = 'Sans'
@@ -19,9 +18,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object nombreLabel: TLabel
     Left = 176
-    Height = 37
+    Height = 33
     Top = 123
-    Width = 112
+    Width = 117
     Caption = 'Nombre:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -29,9 +28,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object comunidadLabel: TLabel
     Left = 176
-    Height = 37
+    Height = 33
     Top = 303
-    Width = 155
+    Width = 164
     Caption = 'Comunidad:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -39,9 +38,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object correoLabel: TLabel
     Left = 176
-    Height = 37
+    Height = 33
     Top = 383
-    Width = 93
+    Width = 101
     Caption = 'Correo:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -49,7 +48,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object nombreTextBox: TEdit
     Left = 344
-    Height = 44
+    Height = 40
     Top = 120
     Width = 608
     Font.Height = -19
@@ -59,7 +58,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object comunidadTextBox: TEdit
     Left = 392
-    Height = 44
+    Height = 40
     Top = 296
     Width = 560
     Font.Height = -19
@@ -69,7 +68,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object correoTextBox: TEdit
     Left = 344
-    Height = 44
+    Height = 40
     Top = 383
     Width = 608
     Font.Height = -19

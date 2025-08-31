@@ -41,6 +41,10 @@ type
     cola: PComunidadNode;
   public
     constructor Create;
+    //----------Christian-------------
+    function Find(const AComunidad: String): PComunidadNode; //recorrer lista para buscar comunidad
+    function Exists(const AComunidad: String): Boolean;      //verificar si ya existe
+    function Append(const AComunidad: String; out AErrMsg: String): Boolean; //insertar al final si no existe
   end;
 
 implementation
@@ -59,16 +63,87 @@ begin
   cola := nil;
 end;
 
-
-end.
-
 // --- FLUJO DE CREAR COMUNIDAD ---
-
+//
 // 1 -> LL.exists() retorna un booleano, comprueba si la comunidad existe, si no existe crearla
 // 2 -> LL.append() inserción al final, además, inicializa su lista de usuarios
 
 // --- FLUJO DE CREAR USUARIO ---
-
+//
 // 1 -> LL.exists() retorna un booleano, comprueba si la comunidad existe, si no existe retornar error
 // 2 -> LU.exists() retorna un booleano, comprueba si el usuario ya existe en la comunidad, si no existe crearlo, si existe retornar error
 // 3 -> LU.append() inserción al final del usuario
+
+// ========================
+// ===    CHRISTIAN     ===
+// ========================
+
+//recorre la lista principal y retorna el puntero a la comunidad si existe
+function TListaDeListas.Find(const AComunidad: String): PComunidadNode;
+var
+  p: PComunidadNode;
+begin
+  Result := nil;
+  p := cabeza;
+  while p <> nil do
+  begin
+    if AnsiCompareText(p^.comunidad, AComunidad) = 0 then
+      Exit(p); //encontrada
+    p := p^.siguiente;
+  end;
+end;
+
+//retorna true si la comunidad ya existe
+function TListaDeListas.Exists(const AComunidad: String): Boolean;
+begin
+  Result := Find(AComunidad) <> nil;
+end;
+
+//inserta al final si no existe la comunidad
+function TListaDeListas.Append(const AComunidad: String; out AErrMsg: String): Boolean;
+var
+  n: PComunidadNode;
+begin
+  AErrMsg := '';
+  Result := False;
+
+  //validar nombre no vacio
+  if Trim(AComunidad) = '' then
+  begin
+    AErrMsg := 'Error: el nombre de la comunidad esta vacio.';
+    Exit(False);
+  end;
+
+  //1) Verificar existencia
+  if Exists(AComunidad) then
+  begin
+    AErrMsg := 'Error: la comunidad "' + AComunidad + '" ya existe.';
+    Exit(False);
+  end;
+
+  //2) Crear nuevo nodo de comunidad
+  New(n);
+  n^.comunidad := AComunidad;
+  n^.siguiente := nil;
+
+  //inicializar lista de usuarios vacia para esta comunidad
+  New(n^.usuarios);                         //reservar memoria para el puntero
+  n^.usuarios^ := TListaDeUsuarios.Create;  //crear la instancia y guardarla
+
+  //3) insertar al final usando tail
+  if cabeza = nil then
+  begin
+    cabeza := n;
+    cola := n;
+  end
+  else
+  begin
+    cola^.siguiente := n;
+    cola := n;
+  end;
+
+  Result := True;
+end;
+
+end.
+

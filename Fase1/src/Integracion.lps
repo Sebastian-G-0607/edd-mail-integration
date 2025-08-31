@@ -11,16 +11,18 @@
         <WindowIndex Value="-1"/>
         <TopLine Value="-1"/>
         <CursorPos X="-1" Y="-1"/>
-        <UsageCount Value="20"/>
+        <UsageCount Value="21"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/comunidadesmenu.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="comunidadesForm"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="comunidadesMenu"/>
-        <CursorPos X="18"/>
-        <UsageCount Value="20"/>
+        <TopLine Value="37"/>
+        <CursorPos Y="52"/>
+        <UsageCount Value="21"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -30,12 +32,50 @@
         <UnitName Value="ListaDeListas"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="15" Y="10"/>
-        <UsageCount Value="20"/>
+        <TopLine Value="90"/>
+        <CursorPos X="31" Y="136"/>
+        <UsageCount Value="21"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="-1"/>
+    <JumpHistory HistoryIndex="8">
+      <Position>
+        <Filename Value="GUI/comunidadesmenu.pas"/>
+        <Caret Line="41" Column="19" TopLine="37"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="17" Column="16" TopLine="12"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="144" Column="5" TopLine="122"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="50" Column="19" TopLine="37"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="141" Column="36" TopLine="129"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="142" TopLine="125"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="126" Column="29" TopLine="116"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="84" TopLine="122"/>
+      </Position>
+      <Position>
+        <Filename Value="lista-de-listas/listadelistas.pas"/>
+        <Caret Line="128" Column="26" TopLine="115"/>
+      </Position>
+    </JumpHistory>
     <RunParams>
       <FormatVersion Value="2"/>
       <Modes ActiveMode=""/>
