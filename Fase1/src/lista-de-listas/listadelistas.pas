@@ -44,7 +44,8 @@ type
     //----------Christian-------------
     function Find(const AComunidad: String): PComunidadNode; //recorrer lista para buscar comunidad
     function Exists(const AComunidad: String): Boolean;      //verificar si ya existe
-    function Append(const AComunidad: String; out AErrMsg: String): Boolean; //insertar al final si no existe
+    function Append(const AComunidad: String): Boolean; //insertar al final si no existe
+    procedure Print; // print all communities from head to tail
   end;
 
 implementation
@@ -100,24 +101,23 @@ begin
 end;
 
 //inserta al final si no existe la comunidad
-function TListaDeListas.Append(const AComunidad: String; out AErrMsg: String): Boolean;
+function TListaDeListas.Append(const AComunidad: String): Boolean;
 var
   n: PComunidadNode;
 begin
-  AErrMsg := '';
   Result := False;
 
   //validar nombre no vacio
   if Trim(AComunidad) = '' then
   begin
-    AErrMsg := 'Error: el nombre de la comunidad esta vacio.';
+    writeln('Error: el nombre de la comunidad esta vacio.');
     Exit(False);
   end;
 
   //1) Verificar existencia
   if Exists(AComunidad) then
   begin
-    AErrMsg := 'Error: la comunidad "' + AComunidad + '" ya existe.';
+    writeln('Error: la comunidad "' + AComunidad + '" ya existe.');
     Exit(False);
   end;
 
@@ -143,6 +143,18 @@ begin
   end;
 
   Result := True;
+end;
+
+procedure TListaDeListas.Print;
+var
+  p: PComunidadNode;
+begin
+  p := cabeza;
+  while p <> nil do
+  begin
+    writeln('Comunidad: ', p^.comunidad);
+    p := p^.siguiente;
+  end;
 end;
 
 end.
