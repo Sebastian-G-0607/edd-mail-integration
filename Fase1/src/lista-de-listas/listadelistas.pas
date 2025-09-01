@@ -46,6 +46,10 @@ type
     function Exists(const AComunidad: String): Boolean;      //verificar si ya existe
     function Append(const AComunidad: String): Boolean; //insertar al final si no existe
     procedure Print; // print all communities from head to tail
+
+    
+    function UsuarioExisteEnComunidad(const nombreComunidad, nombreUsuario: string): Boolean;
+    function AgregarUsuarioAComunidad(const nombreComunidad, nombreUsuario: string): string;  
   end;
 
 implementation
@@ -157,5 +161,58 @@ begin
   end;
 end;
 
+
+function TListaDeListas.UsuarioExisteEnComunidad(const nombreComunidad, nombreUsuario: string): Boolean;
+var
+  comunidadActual: PComunidadNode;
+  usuarioActual: PUsuarioNode;
+begin
+  comunidadActual := Find(nombreComunidad);
+  if comunidadActual = nil then
+    Exit(False); // La comunidad no existe
+
+  usuarioActual := comunidadActual^.usuarios^.cabeza;
+  while usuarioActual <> nil do
+  begin
+    if usuarioActual^.usuario = nombreUsuario then
+      Exit(True); // Usuario encontrado
+    usuarioActual := usuarioActual^.siguiente;
+  end;
+
+  Exit(False); // Usuario no encontrado
+end;
+
+// Método para agregar usuario a una comunidad
+function TListaDeListas.AgregarUsuarioAComunidad(const nombreComunidad, nombreUsuario: string): string;
+var
+  comunidadActual: PComunidadNode;
+  nuevoUsuario: PUsuarioNode;
+begin
+  comunidadActual := Find(nombreComunidad);
+  if comunidadActual = nil then
+    Exit('Error: La comunidad no existe.');
+
+  if UsuarioExisteEnComunidad(nombreComunidad, nombreUsuario) then
+    Exit('Error: El usuario ya existe en la comunidad.');
+
+  // Crear el nuevo usuario
+  New(nuevoUsuario);
+  nuevoUsuario^.usuario := nombreUsuario;
+  nuevoUsuario^.siguiente := nil;
+
+  // Insertar al final de la lista de usuarios
+  if comunidadActual^.usuarios^.cabeza = nil then
+  begin
+    comunidadActual^.usuarios^.cabeza := nuevoUsuario;
+    comunidadActual^.usuarios^.cola := nuevoUsuario;
+  end
+  else
+  begin
+    comunidadActual^.usuarios^.cola^.siguiente := nuevoUsuario;
+    comunidadActual^.usuarios^.cola := nuevoUsuario;
+  end;
+
+  Exit('Usuario agregado satisfactoriamente.');
+end;
 end.
 
