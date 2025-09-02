@@ -27,18 +27,42 @@ begin
 
     writeln('--- Pruebas de agregar usuario ---');
     // Caso exitoso: comunidad existe, usuario no existe
-    writeln(list^.AgregarUsuarioAComunidad('España', 'usuario1')); // Espera éxito
+    if list^.AgregarUsuarioAComunidad('España', 'Christian') then
+        writeln('Éxito: Christian agregado a España')
+    else
+        writeln('Error: no se pudo agregar Christian a España');
 
     // Caso error: usuario ya existe
-    writeln(list^.AgregarUsuarioAComunidad('España', 'usuario1')); // Espera error (usuario ya existe)
+    if list^.AgregarUsuarioAComunidad('España', 'Christian') then
+        writeln('Éxito: Christian agregado a España')
+    else
+        writeln('Error: no se pudo agregar Christian a España');
 
     // Caso exitoso: comunidad existe, usuario no existe
-    writeln(list^.AgregarUsuarioAComunidad('Guatemala', 'usuario2')); // Espera éxito
+    if list^.AgregarUsuarioAComunidad('Guatemala', 'David') then
+        writeln('Éxito: David agregado a Guatemala')
+    else
+        writeln('Error: no se pudo agregar David a Guatemala');
 
     // Caso error: comunidad no existe
-    writeln(list^.AgregarUsuarioAComunidad('NoExiste', 'usuario3')); // Espera error (comunidad no existe)
+    if list^.AgregarUsuarioAComunidad('NoExiste', 'Carlos') then
+        writeln('Éxito: Carlos agregado a NoExiste')
+    else
+        writeln('Error: no se pudo agregar Carlos a NoExiste');
+
+    //mas casos exitosos:
+    list^.AgregarUsuarioAComunidad('Guatemala', 'Fernando');
+    list^.AgregarUsuarioAComunidad('Guatemala', 'Pedro');
+    list^.AgregarUsuarioAComunidad('Guatemala', 'Esteban');
+
+    list^.AgregarUsuarioAComunidad('España', 'Esteban');
+    list^.AgregarUsuarioAComunidad('España', 'Sabato');
+    list^.AgregarUsuarioAComunidad('España', 'Juan');
 
     // Imprimir estructura para verificar
     writeln('--- Estructura actual ---');
     list^.Print;
+
+    //graficar
+    list^.graph();
 end.
