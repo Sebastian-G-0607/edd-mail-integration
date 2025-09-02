@@ -6,11 +6,13 @@ object comunidadesForm: TcomunidadesForm
   Caption = 'Comunidades'
   ClientHeight = 570
   ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
   object Label1: TLabel
     Left = 408
-    Height = 51
-    Top = 32
-    Width = 292
+    Height = 59
+    Top = 24
+    Width = 279
     Caption = 'Comunidades'
     Font.Height = -43
     Font.Name = 'Sans'
@@ -18,9 +20,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object nombreLabel: TLabel
     Left = 176
-    Height = 33
+    Height = 37
     Top = 123
-    Width = 117
+    Width = 112
     Caption = 'Nombre:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -28,9 +30,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object comunidadLabel: TLabel
     Left = 176
-    Height = 33
+    Height = 37
     Top = 303
-    Width = 164
+    Width = 155
     Caption = 'Comunidad:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -38,9 +40,9 @@ object comunidadesForm: TcomunidadesForm
   end
   object correoLabel: TLabel
     Left = 176
-    Height = 33
+    Height = 37
     Top = 383
-    Width = 101
+    Width = 93
     Caption = 'Correo:'
     Font.Height = -27
     Font.Name = 'Sans'
@@ -48,7 +50,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object nombreTextBox: TEdit
     Left = 344
-    Height = 40
+    Height = 44
     Top = 120
     Width = 608
     Font.Height = -19
@@ -58,7 +60,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object comunidadTextBox: TEdit
     Left = 392
-    Height = 40
+    Height = 44
     Top = 296
     Width = 560
     Font.Height = -19
@@ -68,7 +70,7 @@ object comunidadesForm: TcomunidadesForm
   end
   object correoTextBox: TEdit
     Left = 344
-    Height = 40
+    Height = 44
     Top = 383
     Width = 608
     Font.Height = -19
@@ -99,5 +101,17 @@ object comunidadesForm: TcomunidadesForm
     ParentFont = False
     TabOrder = 4
     OnClick = addButtonClick
+  end
+  object reporteButton: TButton
+    Left = 752
+    Height = 48
+    Top = 496
+    Width = 315
+    Caption = 'Reporte de comunidades'
+    Font.Height = -24
+    Font.Name = 'Sans'
+    ParentFont = False
+    TabOrder = 5
+    OnClick = reporteButtonClick
   end
 end

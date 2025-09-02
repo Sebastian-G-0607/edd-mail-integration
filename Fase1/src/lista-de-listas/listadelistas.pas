@@ -117,14 +117,14 @@ begin
   //validar nombre no vacio
   if Trim(AComunidad) = '' then
   begin
-    writeln('Error: el nombre de la comunidad esta vacio.');
+    MessageDlg('Error', 'El nombre de la comunidad está vacío.', mtError, [mbOK], 0);
     Exit(False);
   end;
 
   //1) Verificar existencia
   if Exists(AComunidad) then
   begin
-    writeln('Error: la comunidad "' + AComunidad + '" ya existe.');
+    MessageDlg('Error', 'La comunidad "' + AComunidad + '" ya existe.', mtError, [mbOK], 0);
     Exit(False);
   end;
 
@@ -194,13 +194,13 @@ begin
   comunidadActual := Find(nombreComunidad);
   if comunidadActual = nil then
   begin
-    writeln('Error: La comunidad no existe.');
+    MessageDlg('Error', 'La comunidad no existe.', mtError, [mbOK], 0);
     Exit(False);
   end;
 
   if UsuarioExisteEnComunidad(nombreComunidad, nombreUsuario) then
   begin
-    writeln('Error: El usuario ya existe en la comunidad.');
+    MessageDlg('Error', 'El usuario ya existe en la comunidad.', mtError, [mbOK], 0);
     Exit(False);
   end;
 
@@ -340,7 +340,7 @@ begin
     end
     else
     begin
-      WriteLn('La lista está vacía');
+      MessageDlg('Información', 'La lista está vacía.', mtInformation, [mbOK], 0);
       Exit;
     end;
 

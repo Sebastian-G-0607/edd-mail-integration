@@ -11,7 +11,7 @@
         <WindowIndex Value="-1"/>
         <TopLine Value="-1"/>
         <CursorPos X="-1" Y="-1"/>
-        <UsageCount Value="22"/>
+        <UsageCount Value="23"/>
       </Unit>
       <Unit>
         <Filename Value="GUI/comunidadesmenu.pas"/>
@@ -20,10 +20,9 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="comunidadesMenu"/>
-        <IsVisibleTab Value="True"/>
-        <TopLine Value="20"/>
-        <CursorPos Y="52"/>
-        <UsageCount Value="22"/>
+        <TopLine Value="54"/>
+        <CursorPos X="3" Y="85"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -31,13 +30,14 @@
         <Filename Value="lista-de-listas/listadelistas.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="ListaDeListas"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="38" Y="165"/>
-        <UsageCount Value="22"/>
+        <CursorPos X="73" Y="16"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit>
     </Units>
-    <JumpHistory HistoryIndex="17">
+    <JumpHistory HistoryIndex="20">
       <Position>
         <Filename Value="GUI/comunidadesmenu.pas"/>
         <Caret Line="41" Column="19" TopLine="37"/>
@@ -109,6 +109,18 @@
       <Position>
         <Filename Value="lista-de-listas/listadelistas.pas"/>
         <Caret Line="130" Column="18" TopLine="115"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/comunidadesmenu.pas"/>
+        <Caret Line="8" Column="67"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/comunidadesmenu.pas"/>
+        <Caret Line="70" TopLine="52"/>
+      </Position>
+      <Position>
+        <Filename Value="GUI/comunidadesmenu.pas"/>
+        <Caret Line="72" TopLine="54"/>
       </Position>
     </JumpHistory>
     <RunParams>
