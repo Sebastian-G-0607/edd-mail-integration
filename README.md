@@ -197,7 +197,6 @@ end;
 
 <img width="773" height="630" alt="imagen" src="https://github.com/user-attachments/assets/ad9a7387-fb78-4410-be7b-4e944e521056" />
 
+### Función para generar el reporte dot y svg
 
-
-
-
+<img width="660" height="478" alt="Reporte" src="https://github.com/user-attachments/assets/4072cd3a-708f-4ccd-a757-7d683f80720d" />
