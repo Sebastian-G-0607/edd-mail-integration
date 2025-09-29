@@ -1,20 +1,25 @@
-unit AVLTree;
+unit BST_Comunidades;
 
 {$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils, Process, Controls, StdCtrls;
+  Classes, SysUtils, Process;
 
 type
+
   TMensajeComunidad = class
   private
     Autor: String;
     Mensaje: String;
     Fecha: TDateTime;
   public
-    constructor Create(Autor: String; Mensaje: String; Fecha: TDateTime);
+    constructor Create(_Autor: String; _Mensaje: String; _Fecha: TDateTime);
+    //getter methods
+    property GetAutor: String read Autor;
+    property GetMensaje: String read Mensaje;
+    property GetFecha: TDateTime read Fecha;
   end;
 
   TListNode = class
@@ -22,8 +27,10 @@ type
     Mensaje: TMensajeComunidad;
     Next: TListNode;
   public
-    constructor Create(Mensaje: TMensajeComunidad);
+    constructor Create(_Mensaje: TMensajeComunidad);
   end;
+
+  TArrayOfMensajes = array of TMensajeComunidad;
 
   TListaMensajes = class
   private
@@ -31,7 +38,7 @@ type
   public
     constructor Create();
     procedure AddMensaje(Mensaje: TMensajeComunidad);
-    function GetMensajes(): TStringList;
+    function GetMensajes(): TArrayOfMensajes;
     function IsEmpty(): Boolean;
     function GetSize(): Integer;
   end;
@@ -45,8 +52,10 @@ type
   public
     constructor Create();
     function GetInfo(): String;
-    function GetDraft(): TDraft;
+    function GetMensajes(): TArrayOfMensajes;
   end;
+
+  TArrayOfBSTNodes = array of TBSTNode;
 
   TBSTree = class
     Root: TBSTNode;
@@ -55,20 +64,24 @@ type
     procedure CrearComunidad(NombreComunidad: String);
     function Search(NombreComunidad: String): TBSTNode;
     procedure Insert(NombreComunidad: String; Mensaje: TMensajeComunidad);
+    function ToArray(): TArrayOfBSTNodes;
+    procedure ToArray(var node: TBSTNode; var arr: TArrayOfBSTNodes; var index: Integer);
+    procedure PrintPreOrder();
+    procedure PrintPreOrder(node: TBSTNode);
   end;
 
 implementation
 
-constructor TMensajeComunidad.Create(Autor: String; Mensaje: String; Fecha: TDateTime);
+constructor TMensajeComunidad.Create(_Autor: String; _Mensaje: String; _Fecha: TDateTime);
 begin
-  Self.Autor := Autor;
-  Self.Mensaje := Mensaje;
-  Self.Fecha := Fecha;
+  Self.Autor := _Autor;
+  Self.Mensaje := _Mensaje;
+  Self.Fecha := _Fecha;
 end;
 
-constructor TListNode.Create(Mensaje: TMensajeComunidad);
+constructor TListNode.Create(_Mensaje: TMensajeComunidad);
 begin
-  Self.Mensaje := Mensaje;
+  Self.Mensaje := _Mensaje;
   Self.Next := nil;
 end;
 
@@ -93,18 +106,23 @@ begin
   end;
 end;
 
-function TListaMensajes.GetMensajes(): TStringList;
+function TListaMensajes.GetMensajes(): TArrayOfMensajes;
 var
+  arr: TArrayOfMensajes;
   Temp: TListNode;
 begin
-  Result := TStringList.Create;
+
+  SetLength(arr, 0);
   Temp := Head;
+
   while Temp <> nil do
   begin
-    Result.Add(FormatDateTime('dd/mm/yyyy hh:nn', Temp.Mensaje.Fecha) + ' | ' +
-               Temp.Mensaje.Autor + ': ' + Temp.Mensaje.Mensaje);
+    SetLength(arr, Length(arr) + 1);
+    arr[High(arr)] := Temp.Mensaje;
     Temp := Temp.Next;
   end;
+
+  Result := arr;
 end;
 
 function TListaMensajes.IsEmpty(): Boolean;
@@ -144,6 +162,12 @@ begin
     Root.Nombre := Trim(NombreComunidad);
     Root.Mensajes := TListaMensajes.Create;
     Root.FechaCreacion := Now;
+    Exit;
+  end;
+
+  if Search(NombreComunidad) <> nil then
+  begin
+    WriteLn('La comunidad "', NombreComunidad, '" ya existe.');
     Exit;
   end;
 
@@ -198,6 +222,40 @@ begin
   Node.Mensajes.AddMensaje(Mensaje);
 end;
 
+function TBSTree.ToArray(): TArrayOfBSTNodes;
+var
+  comunidades: TArrayOfBSTNodes;
+  index: Integer;
+begin
+  SetLength(comunidades, 0);
+  index := 0;
+  ToArray(Root, comunidades, index);
+  Result := comunidades;
+end;
+
+procedure TBSTree.ToArray(var node: TBSTNode; var arr: TArrayOfBSTNodes; var index: Integer);
+begin
+  if node = nil then Exit;
+  SetLength(arr, index + 1);
+  arr[index] := node;
+  Inc(index);
+  ToArray(node.Left, arr, index);
+  ToArray(node.Right, arr, index);
+end;
+
+procedure TBSTree.PrintPreOrder();
+begin
+  PrintPreOrder(Root);
+end;
+
+procedure TBSTree.PrintPreOrder(node: TBSTNode);
+begin
+  if node = nil then Exit;
+  WriteLn('Comunidad: ', node.GetInfo());
+  PrintPreOrder(node.Left);
+  PrintPreOrder(node.Right);
+end;
+
 constructor TBSTNode.Create();
 begin
   Nombre := '';
@@ -212,10 +270,12 @@ begin
   Result := Nombre;
 end;
 
-function TBSTNode.GetDraft(): TDraft;
+function TBSTNode.GetMensajes(): TArrayOfMensajes;
 begin
-  Result := nil;
+  if Mensajes <> nil then
+    Result := Mensajes.GetMensajes()
+  else
+    SetLength(Result, 0);
 end;
 
 end.
-
