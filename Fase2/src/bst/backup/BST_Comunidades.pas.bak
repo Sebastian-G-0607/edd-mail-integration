@@ -8,7 +8,6 @@ uses
   Classes, SysUtils;
 
 type
-  //lista simple de mensajes
   TMensajeComunidad = class
   public
     Autor  : string;
@@ -37,7 +36,7 @@ type
     function  ToStringList: TStringList;
   end;
 
-  //BST de comunidades
+
   PBSTNode = ^TBSTNode;
   TBSTNode = record
     Nombre       : string;
@@ -51,8 +50,6 @@ type
     FRoot: PBSTNode;
     procedure ClearNode(N: PBSTNode);
     function  NewNode(const Nombre: string): PBSTNode;
-
-    //insercion/busqueda
     function  InsertNode(var R: PBSTNode; const Nombre: string): PBSTNode;
     function  FindNode(R: PBSTNode; const Nombre: string): PBSTNode;
   public
@@ -60,7 +57,6 @@ type
     destructor Destroy; override;
     procedure Clear;
 
-    //comunidades
     function  Exists(const Nombre: string): Boolean;
     function  CreateCommunity(const Nombre: string): PBSTNode;
 
@@ -142,15 +138,13 @@ begin
   Result := TStringList.Create;
   cur := FHead;
   while cur <> nil do
-  begin
+  begin           atgpt.com/
     Result.Add(Format('%s | %s: %s',
       [FormatDateTime('dd/mm/yyyy hh:nn', cur^.Msg.Fecha),
        cur^.Msg.Autor, cur^.Msg.Texto]));
     cur := cur^.Next;
   end;
 end;
-
-{ TCommunityBST }
 
 constructor TCommunityBST.Create;
 begin

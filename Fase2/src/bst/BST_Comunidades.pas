@@ -1,274 +1,221 @@
 unit AVLTree;
 
-{$mode ObjFPC}{$H+}
+{$mode objfpc}{$H+}
 
 interface
 
 uses
-  Classes, SysUtils;
+  Classes, SysUtils, Process, Controls, StdCtrls;
 
 type
   TMensajeComunidad = class
+  private
+    Autor: String;
+    Mensaje: String;
+    Fecha: TDateTime;
   public
-    Autor  : string;
-    Texto  : string;
-    Fecha  : TDateTime;
-    constructor Create(const AAutor, ATexto: string; AFecha: TDateTime);
+    constructor Create(Autor: String; Mensaje: String; Fecha: TDateTime);
   end;
 
-  PMsgNode = ^TMsgNode;
-  TMsgNode = record
-    Msg : TMensajeComunidad;
-    Next: PMsgNode;
+  TListNode = class
+  private
+    Mensaje: TMensajeComunidad;
+    Next: TListNode;
+  public
+    constructor Create(Mensaje: TMensajeComunidad);
   end;
 
   TListaMensajes = class
   private
-    FHead : PMsgNode;
-    FCount: Integer;
+    Head: TListNode;
   public
-    constructor Create;
-    destructor Destroy; override;
-    procedure Clear;
-    procedure Add(const AMsg: TMensajeComunidad);
-    function  IsEmpty: Boolean;
-    function  Count: Integer;
-    function  ToStringList: TStringList;
+    constructor Create();
+    procedure AddMensaje(Mensaje: TMensajeComunidad);
+    function GetMensajes(): TStringList;
+    function IsEmpty(): Boolean;
+    function GetSize(): Integer;
   end;
 
-
-  PBSTNode = ^TBSTNode;
-  TBSTNode = record
-    Nombre       : string;
-    Mensajes     : TListaMensajes;
-    FechaCreacion: TDateTime;
-    Left, Right  : PBSTNode;
-  end;
-
-  TCommunityBST = class
+  TBSTNode = class
   private
-    FRoot: PBSTNode;
-    procedure ClearNode(N: PBSTNode);
-    function  NewNode(const Nombre: string): PBSTNode;
-    function  InsertNode(var R: PBSTNode; const Nombre: string): PBSTNode;
-    function  FindNode(R: PBSTNode; const Nombre: string): PBSTNode;
+    Nombre: String;
+    Mensajes: TListaMensajes;
+    FechaCreacion: TDateTime;
+    Left, Right: TBSTNode;
   public
-    constructor Create;
-    destructor Destroy; override;
-    procedure Clear;
-
-    function  Exists(const Nombre: string): Boolean;
-    function  CreateCommunity(const Nombre: string): PBSTNode;
-
-    procedure AddMessage(const Nombre, Autor, Texto: string; const Fecha: TDateTime);
-    function  GetMessages(const Nombre: string): TStringList;
-
-    function  InOrderToArray: TStringList;
+    constructor Create();
+    function GetInfo(): String;
+    function GetDraft(): TDraft;
   end;
 
-  TCommunityFeed = class
+  TBSTree = class
+    Root: TBSTNode;
   public
-    procedure Add(const Comunidad, Autor, Texto, FechaStr: string);
+    constructor Create();
+    procedure CrearComunidad(NombreComunidad: String);
+    function Search(NombreComunidad: String): TBSTNode;
+    procedure Insert(NombreComunidad: String; Mensaje: TMensajeComunidad);
   end;
-
-var
-
-  GCommunities   : TCommunityBST;
-  GCommunityFeed : TCommunityFeed;
 
 implementation
 
-constructor TMensajeComunidad.Create(const AAutor, ATexto: string; AFecha: TDateTime);
+constructor TMensajeComunidad.Create(Autor: String; Mensaje: String; Fecha: TDateTime);
 begin
-  Autor := AAutor; Texto := ATexto; Fecha := AFecha;
+  Self.Autor := Autor;
+  Self.Mensaje := Mensaje;
+  Self.Fecha := Fecha;
 end;
 
-constructor TListaMensajes.Create;
+constructor TListNode.Create(Mensaje: TMensajeComunidad);
 begin
-  inherited Create;
-  FHead := nil; FCount := 0;
+  Self.Mensaje := Mensaje;
+  Self.Next := nil;
 end;
 
-destructor TListaMensajes.Destroy;
+constructor TListaMensajes.Create();
 begin
-  Clear;
-  inherited Destroy;
+  Self.Head := nil;
 end;
 
-procedure TListaMensajes.Clear;
-var n, nx: PMsgNode;
+procedure TListaMensajes.AddMensaje(Mensaje: TMensajeComunidad);
+var
+  NewNode, Temp: TListNode;
 begin
-  n := FHead;
-  while n <> nil do
+  NewNode := TListNode.Create(Mensaje);
+  if Self.Head = nil then
+    Self.Head := NewNode
+  else
   begin
-    nx := n^.Next;
-    n^.Msg.Free;
-    Dispose(n);
-    n := nx;
+    Temp := Self.Head;
+    while Temp.Next <> nil do
+      Temp := Temp.Next;
+    Temp.Next := NewNode;
   end;
-  FHead := nil; FCount := 0;
 end;
 
-procedure TListaMensajes.Add(const AMsg: TMensajeComunidad);
-var n, last: PMsgNode;
-begin
-  New(n); n^.Msg := AMsg; n^.Next := nil;
-  if FHead = nil then FHead := n
-  else begin
-    last := FHead;
-    while last^.Next <> nil do last := last^.Next;
-    last^.Next := n;
-  end;
-  Inc(FCount);
-end;
-
-function TListaMensajes.IsEmpty: Boolean;
-begin
-  Result := FHead = nil;
-end;
-
-function TListaMensajes.Count: Integer;
-begin
-  Result := FCount;
-end;
-
-function TListaMensajes.ToStringList: TStringList;
-var cur: PMsgNode;
+function TListaMensajes.GetMensajes(): TStringList;
+var
+  Temp: TListNode;
 begin
   Result := TStringList.Create;
-  cur := FHead;
-  while cur <> nil do
-  begin           atgpt.com/
-    Result.Add(Format('%s | %s: %s',
-      [FormatDateTime('dd/mm/yyyy hh:nn', cur^.Msg.Fecha),
-       cur^.Msg.Autor, cur^.Msg.Texto]));
-    cur := cur^.Next;
+  Temp := Head;
+  while Temp <> nil do
+  begin
+    Result.Add(FormatDateTime('dd/mm/yyyy hh:nn', Temp.Mensaje.Fecha) + ' | ' +
+               Temp.Mensaje.Autor + ': ' + Temp.Mensaje.Mensaje);
+    Temp := Temp.Next;
   end;
 end;
 
-constructor TCommunityBST.Create;
+function TListaMensajes.IsEmpty(): Boolean;
 begin
-  inherited Create;
-  FRoot := nil;
+  Result := Head = nil;
 end;
 
-destructor TCommunityBST.Destroy;
+function TListaMensajes.GetSize(): Integer;
+var
+  Temp: TListNode;
+  Count: Integer;
 begin
-  Clear;
-  inherited Destroy;
-end;
-
-procedure TCommunityBST.ClearNode(N: PBSTNode);
-begin
-  if N=nil then Exit;
-  ClearNode(N^.Left);
-  ClearNode(N^.Right);
-  N^.Mensajes.Free;
-  Dispose(N);
-end;
-
-procedure TCommunityBST.Clear;
-begin
-  ClearNode(FRoot);
-  FRoot := nil;
-end;
-
-function TCommunityBST.NewNode(const Nombre: string): PBSTNode;
-begin
-  New(Result);
-  Result^.Nombre := Nombre;
-  Result^.Mensajes := TListaMensajes.Create;
-  Result^.FechaCreacion := Now;
-  Result^.Left := nil; Result^.Right := nil;
-end;
-
-function TCommunityBST.InsertNode(var R: PBSTNode; const Nombre: string): PBSTNode;
-var cmp: Integer;
-begin
-  if R = nil then
+  Count := 0;
+  Temp := Self.Head;
+  while Temp <> nil do
   begin
-    R := NewNode(Nombre); Exit(R);
+    Inc(Count);
+    Temp := Temp.Next;
   end;
-  cmp := AnsiCompareText(Nombre, R^.Nombre);
-  if cmp = 0 then Exit(R)
-  else if cmp < 0 then Result := InsertNode(R^.Left, Nombre)
-                  else Result := InsertNode(R^.Right, Nombre);
+  Result := Count;
 end;
 
-function TCommunityBST.FindNode(R: PBSTNode; const Nombre: string): PBSTNode;
-var cmp: Integer;
+constructor TBSTree.Create();
 begin
-  while R <> nil do
+  Self.Root := nil;
+end;
+
+procedure TBSTree.CrearComunidad(NombreComunidad: String);
+var
+  Cur, Parent: TBSTNode;
+  Cmp: Integer;
+begin
+  if Trim(NombreComunidad) = '' then Exit;
+  if Root = nil then
   begin
-    cmp := AnsiCompareText(Nombre, R^.Nombre);
-    if cmp = 0 then Exit(R)
-    else if cmp < 0 then R := R^.Left else R := R^.Right;
+    Root := TBSTNode.Create;
+    Root.Nombre := Trim(NombreComunidad);
+    Root.Mensajes := TListaMensajes.Create;
+    Root.FechaCreacion := Now;
+    Exit;
+  end;
+
+  Cur := Root; Parent := nil;
+  while Cur <> nil do
+  begin
+    Parent := Cur;
+    Cmp := AnsiCompareText(Trim(NombreComunidad), Cur.Nombre);
+    if Cmp = 0 then Exit
+    else if Cmp < 0 then Cur := Cur.Left
+    else Cur := Cur.Right;
+  end;
+
+  Cur := TBSTNode.Create;
+  Cur.Nombre := Trim(NombreComunidad);
+  Cur.Mensajes := TListaMensajes.Create;
+  Cur.FechaCreacion := Now;
+  if AnsiCompareText(Cur.Nombre, Parent.Nombre) < 0 then
+    Parent.Left := Cur
+  else
+    Parent.Right := Cur;
+end;
+
+function TBSTree.Search(NombreComunidad: String): TBSTNode;
+var
+  Cur: TBSTNode;
+  Cmp: Integer;
+begin
+  Cur := Root;
+  while Cur <> nil do
+  begin
+    Cmp := AnsiCompareText(Trim(NombreComunidad), Cur.Nombre);
+    if Cmp = 0 then
+      Exit(Cur)
+    else if Cmp < 0 then
+      Cur := Cur.Left
+    else
+      Cur := Cur.Right;
   end;
   Result := nil;
 end;
 
-function TCommunityBST.Exists(const Nombre: string): Boolean;
+procedure TBSTree.Insert(NombreComunidad: String; Mensaje: TMensajeComunidad);
+var
+  Node: TBSTNode;
 begin
-  Result := FindNode(FRoot, Trim(Nombre)) <> nil;
+  if Trim(NombreComunidad) = '' then Exit;
+  Node := Search(NombreComunidad);
+  if Node = nil then Exit;
+  if Node.Mensajes = nil then
+    Node.Mensajes := TListaMensajes.Create;
+  Node.Mensajes.AddMensaje(Mensaje);
 end;
 
-function TCommunityBST.CreateCommunity(const Nombre: string): PBSTNode;
+constructor TBSTNode.Create();
 begin
-  Result := InsertNode(FRoot, Trim(Nombre));
+  Nombre := '';
+  Mensajes := nil;
+  FechaCreacion := 0;
+  Left := nil;
+  Right := nil;
 end;
 
-procedure TCommunityBST.AddMessage(const Nombre, Autor, Texto: string; const Fecha: TDateTime);
-var N: PBSTNode;
+function TBSTNode.GetInfo(): String;
 begin
-  if Trim(Nombre) = '' then Exit;
-  N := FindNode(FRoot, Nombre);
-  if N = nil then
-    N := InsertNode(FRoot, Nombre);
-  N^.Mensajes.Add(TMensajeComunidad.Create(Autor, Texto, Fecha));
+  Result := Nombre;
 end;
 
-function TCommunityBST.GetMessages(const Nombre: string): TStringList;
-var N: PBSTNode;
+function TBSTNode.GetDraft(): TDraft;
 begin
-  N := FindNode(FRoot, Nombre);
-  if N = nil then Exit(nil);
-  Result := N^.Mensajes.ToStringList;
+  Result := nil;
 end;
-
-function TCommunityBST.InOrderToArray: TStringList;
-  procedure Walk(R: PBSTNode; L: TStrings);
-  begin
-    if R=nil then Exit;
-    Walk(R^.Left, L);
-    L.Add(R^.Nombre);
-    Walk(R^.Right, L);
-  end;
-begin
-  Result := TStringList.Create;
-  Walk(FRoot, Result);
-end;
-
-
-procedure TCommunityFeed.Add(const Comunidad, Autor, Texto, FechaStr: string);
-var fs: TFormatSettings; dt: TDateTime;
-begin
-  fs := DefaultFormatSettings;
-  fs.DateSeparator  := '/';
-  fs.TimeSeparator  := ':';
-  fs.ShortDateFormat := 'dd/mm/yyyy';
-  fs.LongTimeFormat  := 'hh:nn';
-  if not TryStrToDateTime(FechaStr, dt, fs) then dt := Now;
-  if Assigned(GCommunities) then
-    GCommunities.AddMessage(Comunidad, Autor, Texto, dt);
-end;
-
-initialization
-  GCommunities   := TCommunityBST.Create;
-  GCommunityFeed := TCommunityFeed.Create;
-
-finalization
-  GCommunityFeed.Free;
-  GCommunities.Free;
 
 end.
 
