@@ -1,0 +1,11 @@
+digraph BSTComunidades {
+  node [fontname="Arial", fontsize=12];
+  edge [color=black];
+  node0 [label="Lectura\\\nFecha creacion: 02-10-2025\\\nMensajes publicados: 4", shape=box, style=rounded, color=orange, fontcolor=black];
+  node0 -> node1;
+  node1 [label="Deportes\\\nFecha creacion: 02-10-2025\\\nMensajes publicados: 4", shape=box, style=rounded, color=orange, fontcolor=black];
+  node0 -> node2;
+  node2 [label="Zumba\\\nFecha creacion: 02-10-2025\\\nMensajes publicados: 4", shape=box, style=rounded, color=orange, fontcolor=black];
+  node2 -> node3;
+  node3 [label="Música\\\nFecha creacion: 02-10-2025\\\nMensajes publicados: 4", shape=box, style=rounded, color=orange, fontcolor=black];
+}

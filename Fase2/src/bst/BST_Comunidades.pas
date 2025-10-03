@@ -5,7 +5,7 @@ unit BST_Comunidades;
 interface
 
 uses
-  Classes, SysUtils, Process;
+  Classes, SysUtils, Process, StrUtils;
 
 type
 
@@ -16,7 +16,6 @@ type
     Fecha: TDateTime;
   public
     constructor Create(_Autor: String; _Mensaje: String; _Fecha: TDateTime);
-    //getter methods
     property GetAutor: String read Autor;
     property GetMensaje: String read Mensaje;
     property GetFecha: TDateTime read Fecha;
@@ -68,6 +67,11 @@ type
     procedure ToArray(var node: TBSTNode; var arr: TArrayOfBSTNodes; var index: Integer);
     procedure PrintPreOrder();
     procedure PrintPreOrder(node: TBSTNode);
+
+    // Nuevo método para generar el reporte
+    procedure GenerarReporte(NombreArchivo: String = 'reporte_comunidades.dot');
+  private
+    procedure GenerarDot(node: TBSTNode; var f: Text; var nodeId: Integer);
   end;
 
 implementation
@@ -111,17 +115,14 @@ var
   arr: TArrayOfMensajes;
   Temp: TListNode;
 begin
-
   SetLength(arr, 0);
   Temp := Head;
-
   while Temp <> nil do
   begin
     SetLength(arr, Length(arr) + 1);
     arr[High(arr)] := Temp.Mensaje;
     Temp := Temp.Next;
   end;
-
   Result := arr;
 end;
 
@@ -276,6 +277,107 @@ begin
     Result := Mensajes.GetMensajes()
   else
     SetLength(Result, 0);
+end;
+
+// Metodo para generar el reporte DOT y SVG
+function EscapeLabel(const S: String): String;
+begin
+  Result := StringReplace(S, '\', '\\', [rfReplaceAll]);
+  Result := StringReplace(Result, '"', '\"', [rfReplaceAll]);
+  Result := StringReplace(Result, '\n', '\\n', [rfReplaceAll]);
+end;
+
+procedure TBSTree.GenerarReporte(NombreArchivo: String = 'reporte_comunidades.dot');
+var
+  DotFile: Text;
+  SVGFile: String;
+  Process: TProcess;
+  Output: TStringList;
+  NodeID: Integer;
+begin
+  if Self.Root = nil then
+  begin
+    WriteLn('El árbol está vacío. No se generará reporte.');
+    Exit;
+  end;
+
+  Assign(DotFile, NombreArchivo);
+  Rewrite(DotFile);
+  try
+    Writeln(DotFile, 'digraph BSTComunidades {');
+    Writeln(DotFile, '  node [fontname="Arial", fontsize=12];');
+    Writeln(DotFile, '  edge [color=black];');
+
+    NodeID := 0;
+    GenerarDot(Self.Root, DotFile, NodeID);
+
+    Writeln(DotFile, '}');
+    Close(DotFile);
+
+    // Generar SVG
+    SVGFile := ChangeFileExt(NombreArchivo, '.svg');
+    Process := TProcess.Create(nil);
+    try
+      Process.Executable := 'dot'; // Asegúrate de tener Graphviz instalado
+      Process.Parameters.Add('-Tsvg');
+      Process.Parameters.Add(NombreArchivo);
+      Process.Parameters.Add('-o');
+      Process.Parameters.Add(SVGFile);
+      Process.Options := [poWaitOnExit, poUsePipes];
+      Process.Execute;
+
+      Output := TStringList.Create;
+      try
+        Output.LoadFromStream(Process.Output);
+        if Process.ExitCode = 0 then
+          WriteLn('Reporte generado correctamente: ', SVGFile)
+        else
+          WriteLn('Error al generar SVG. Salida de dot:', Output.Text);
+      finally
+        Output.Free;
+      end;
+
+    finally
+      Process.Free;
+    end;
+
+  except
+    on E: Exception do
+      WriteLn('Error al escribir el archivo DOT: ', E.Message);
+  end;
+end;
+
+procedure TBSTree.GenerarDot(node: TBSTNode; var f: Text; var nodeId: Integer);
+var
+  NodeName: String;
+  MensajesCount: Integer;
+  FechaStr: String;
+begin
+  if node = nil then Exit;
+
+  NodeName := 'node' + IntToStr(nodeId);
+  Inc(nodeId);
+
+  FechaStr := FormatDateTime('dd/mm/yyyy', node.FechaCreacion);
+  if node.Mensajes <> nil then
+    MensajesCount := node.Mensajes.GetSize()
+  else
+    MensajesCount := 0;
+
+  Writeln(f, '  ', NodeName, ' [label="', EscapeLabel(
+    node.Nombre + '\nFecha creacion: ' + FechaStr + '\nMensajes publicados: ' + IntToStr(MensajesCount)
+  ), '", shape=box, style=rounded, color=orange, fontcolor=black];');
+
+  if node.Left <> nil then
+  begin
+    Writeln(f, '  ', NodeName, ' -> node', IntToStr(nodeId), ';');
+    GenerarDot(node.Left, f, nodeId);
+  end;
+  if node.Right <> nil then
+  begin
+    Writeln(f, '  ', NodeName, ' -> node', IntToStr(nodeId), ';');
+    GenerarDot(node.Right, f, nodeId);
+  end;
 end;
 
 end.

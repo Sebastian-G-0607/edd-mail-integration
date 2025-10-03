@@ -55,6 +55,11 @@ begin
         WriteLn('-----------------------');
     end;
 
+    WriteLn;
+    WriteLn('Generando reporte DOT y SVG...');
+    Tree.GenerarReporte();
+    WriteLn('Reporte generado.');
+
     // Liberar memoria
     Tree.Free;
 end.
